@@ -21,11 +21,11 @@ const (
 )
 
 type Authority struct {
-	Known       bool   `json:"known"`
-	RuntimeID   string `json:"runtime_id"`
-	WorkspaceID string `json:"workspace_id"`
-	UserID      string `json:"user_id"`
-	RoleKey     string `json:"role_key,omitempty"`
+	Known     bool   `json:"known"`
+	RuntimeID string `json:"runtime_id"`
+	TenantID  string `json:"tenant_id"`
+	UserID    string `json:"user_id"`
+	RoleKey   string `json:"role_key,omitempty"`
 }
 
 type Definition struct {

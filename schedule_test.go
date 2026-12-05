@@ -24,7 +24,7 @@ func TestScheduleDefinitionsAreStrictAndDoNotExposeOwnerRouting(t *testing.T) {
 		if _, err := schema.CompileSchema(definition.OutputSchema); err != nil {
 			t.Fatalf("compile %s output: %v", definition.Key, err)
 		}
-		for _, forbidden := range [][]byte{[]byte(`"owner"`), []byte(`"workspace_id"`), []byte(`"user_id"`), []byte(`"target"`), []byte(`"allowed_actions"`), []byte(`"connection"`), []byte(`"provider"`), []byte(`"cron"`)} {
+		for _, forbidden := range [][]byte{[]byte(`"owner"`), []byte(`"tenant_id"`), []byte(`"user_id"`), []byte(`"target"`), []byte(`"allowed_actions"`), []byte(`"connection"`), []byte(`"provider"`), []byte(`"cron"`)} {
 			if bytes.Contains(definition.InputSchema, forbidden) {
 				t.Fatalf("%s input exposes %s", definition.Key, forbidden)
 			}

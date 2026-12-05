@@ -2,7 +2,7 @@ package toolsdk
 
 import "context"
 
-// Preference is owned by one runtime/workspace/user and stable tool key. Role
+// Preference is owned by one runtime/tenant/user and stable tool key. Role
 // changes never transfer it. Revision zero means the default (enabled) setting.
 type Preference struct {
 	Key       string `json:"key"`
